@@ -1,0 +1,133 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --aurora-accent: #1565FF;
+    --aurora-accent-glow: rgba(21, 101, 255, 0.4);
+    --aurora-bg: #05070e;
+    --aurora-surface: rgba(13, 18, 33, 0.7);
+    --aurora-surface-hover: rgba(23, 31, 56, 0.85);
+    --aurora-border: rgba(255, 255, 255, 0.08);
+    --aurora-border-active: rgba(21, 101, 255, 0.6);
+  }
+
+  body {
+    background-color: var(--aurora-bg);
+    color: #f1f5f9;
+    font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+/* Glassmorphic Utilities */
+.glass-panel {
+  background: var(--aurora-surface);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--aurora-border);
+}
+
+.glass-mirror-sheen {
+  position: relative;
+  overflow: hidden;
+}
+
+.glass-mirror-sheen::after {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.15) 0%,
+    rgba(255, 255, 255, 0.03) 35%,
+    rgba(255, 255, 255, 0) 55%
+  );
+  pointer-events: none;
+  border-radius: inherit;
+}
+
+.glass-panel-interactive {
+  background: var(--aurora-surface);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--aurora-border);
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.glass-panel-interactive:hover {
+  background: var(--aurora-surface-hover);
+  border-color: rgba(255, 255, 255, 0.16);
+  transform: translateY(-1px);
+}
+
+.glass-active-card {
+  background: rgba(21, 101, 255, 0.12);
+  backdrop-filter: blur(16px);
+  border: 1px solid var(--aurora-border-active);
+  box-shadow: 0 0 20px -5px var(--aurora-accent-glow);
+}
+
+/* Custom Scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.2);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.3);
+}
+
+/* Range input styling for Audiophile sliders */
+input[type=range] {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+}
+
+input[type=range]:focus {
+  outline: none;
+}
+
+input[type=range]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  height: 16px;
+  width: 16px;
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow: 0 0 10px rgba(21, 101, 255, 0.8), 0 2px 4px rgba(0,0,0,0.5);
+  cursor: pointer;
+  margin-top: -6px;
+  transition: transform 0.15s ease, background-color 0.15s ease;
+}
+
+input[type=range]::-webkit-slider-thumb:hover {
+  transform: scale(1.2);
+  background: #93c5fd;
+}
+
+input[type=range]::-webkit-slider-runnable-track {
+  width: 100%;
+  height: 4px;
+  cursor: pointer;
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 9999px;
+}
+
+/* Vertical range input */
+input[type=range].slider-vertical {
+  writing-mode: vertical-lr;
+  direction: rtl;
+  appearance: slider-vertical;
+  width: 24px;
+  height: 100%;
+}

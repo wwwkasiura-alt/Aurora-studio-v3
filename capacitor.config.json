@@ -1,0 +1,15 @@
+{
+  "appId": "com.aurora.audioplayer",
+  "appName": "Aurora Studio",
+  "webDir": "dist",
+  "bundledWebRuntime": false,
+  "server": {
+    "androidScheme": "https"
+  },
+  "android": {
+    "minSdk": 26,
+    "targetSdk": 34,
+    "allowMixedContent": true,
+    "backgroundColor": "#090d16"
+  }
+}

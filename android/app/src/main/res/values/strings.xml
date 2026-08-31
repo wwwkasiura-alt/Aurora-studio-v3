@@ -1,0 +1,9 @@
+<resources>
+    <string name="app_name">Aurora Studio</string>
+    <string name="notification_channel_name">Media Playback</string>
+    <string name="notification_channel_description">Active media playback controls and background audio streaming</string>
+    <string name="play">Play</string>
+    <string name="pause">Pause</string>
+    <string name="next">Next</string>
+    <string name="previous">Previous</string>
+</resources>

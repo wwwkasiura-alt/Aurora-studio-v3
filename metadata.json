@@ -1,0 +1,6 @@
+{
+  "name": "Aurora Studio",
+  "description": "Audiophile-grade offline music player with real Web Audio DSP engine and AI audio analysis.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

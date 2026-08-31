@@ -1,0 +1,20 @@
+{
+  "packageId": "com.aurora.audioplayer",
+  "host": "aurora-studio.app",
+  "name": "Aurora Studio",
+  "launcherName": "Aurora",
+  "themeColor": "#090D16",
+  "navigationColor": "#000000",
+  "backgroundColor": "#090D16",
+  "enableNotifications": true,
+  "startUrl": "/",
+  "iconUrl": "https://raw.githubusercontent.com/aurora/icon-512.png",
+  "maskableIconUrl": "https://raw.githubusercontent.com/aurora/icon-512.png",
+  "appVersionName": "1.0.0",
+  "appVersionCode": 1,
+  "minSdkVersion": 26,
+  "targetSdkVersion": 34,
+  "orientation": "portrait",
+  "shortcuts": [],
+  "generatorApp": "bubblewrap-cli"
+}
