@@ -1,0 +1,5 @@
+<resources>
+    <!-- Resource configuration for tablets and large screens (600dp+) -->
+    <bool name="is_tablet">true</bool>
+    <integer name="grid_column_count">3</integer>
+</resources>
