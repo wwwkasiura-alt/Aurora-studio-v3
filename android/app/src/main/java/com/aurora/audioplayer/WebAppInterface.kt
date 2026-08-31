@@ -12,9 +12,10 @@ import android.widget.Toast
  * WebAppInterface - JavaScript Interface Bridge connecting Web UI to Native Android 8+ APIs.
  */
 class WebAppInterface(
-    private val context: Context,
+    context: Context,
     private val playbackService: MediaPlaybackService?
 ) {
+    private val appContext: Context = context.applicationContext
 
     @JavascriptInterface
     fun updateNotificationState(title: String, artist: String, isPlaying: Boolean) {
@@ -29,31 +30,26 @@ class WebAppInterface(
     @JavascriptInterface
     fun triggerHapticFeedback(patternType: String) {
         val vibrator = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
-            val vibratorManager = context.getSystemService(Context.VIBRATOR_MANAGER_SERVICE) as? VibratorManager
+            val vibratorManager = appContext.getSystemService(Context.VIBRATOR_MANAGER_SERVICE) as? VibratorManager
             vibratorManager?.defaultVibrator
         } else {
             @Suppress("DEPRECATION")
-            context.getSystemService(Context.VIBRATOR_SERVICE) as? Vibrator
+            appContext.getSystemService(Context.VIBRATOR_SERVICE) as? Vibrator
         }
 
         vibrator?.let {
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-                val effect = when (patternType) {
-                    "heavy" -> VibrationEffect.createOneShot(50, VibrationEffect.DEFAULT_AMPLITUDE)
-                    "light" -> VibrationEffect.createOneShot(15, 80)
-                    else -> VibrationEffect.createOneShot(25, 120)
-                }
-                it.vibrate(effect)
-            } else {
-                @Suppress("DEPRECATION")
-                it.vibrate(30)
+            val effect = when (patternType) {
+                "heavy" -> VibrationEffect.createOneShot(50, VibrationEffect.DEFAULT_AMPLITUDE)
+                "light" -> VibrationEffect.createOneShot(15, 80)
+                else -> VibrationEffect.createOneShot(25, 120)
             }
+            it.vibrate(effect)
         }
     }
 
     @JavascriptInterface
     fun showToast(message: String) {
-        Toast.makeText(context, message, Toast.LENGTH_SHORT).show()
+        Toast.makeText(appContext, message, Toast.LENGTH_SHORT).show()
     }
 
     @JavascriptInterface
